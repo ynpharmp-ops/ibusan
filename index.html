@@ -206,21 +206,21 @@ button:disabled {
         <label class="radio-label"><input type="radio" name="meds_flag" value="yes"><span class="txt-yes">あり</span></label>
         <label class="radio-label"><input type="radio" name="meds_flag" value="notebook"><span id="txt-notebook">お薬手帳に記載</span></label>
     </div>
-    <textarea name="meds_detail" class="detail-box" style="display:none;" placeholder="お薬名を記入してください"></textarea>
+    <textarea name="meds_detail" class="detail-box" style="display:none;" placeholder="お薬の名前を記入してください"></textarea>
 
     <label id="q-side-effect">副作用歴はありますか？（必須）</label>
     <div class="radio-group">
         <label class="radio-label"><input type="radio" name="side_effect_flag" value="none" required><span class="txt-none">なし</span></label>
         <label class="radio-label"><input type="radio" name="side_effect_flag" value="yes"><span class="txt-yes">あり</span></label>
     </div>
-    <textarea name="side_effect_detail" class="detail-box" style="display:none;" placeholder="具体的な症状と薬名を記入してください"></textarea>
+    <textarea name="side_effect_detail" class="detail-box" style="display:none;" placeholder="お薬の名前と具体的な症状を記入してください"></textarea>
 
     <label id="q-allergy">アレルギーはありますか？（必須）</label>
     <div class="radio-group">
         <label class="radio-label"><input type="radio" name="allergy_flag" value="none" required><span class="txt-none">なし</span></label>
         <label class="radio-label"><input type="radio" name="allergy_flag" value="yes"><span class="txt-yes">あり</span></label>
     </div>
-    <textarea name="allergy_detail" class="detail-box" style="display:none;" placeholder="食べ物、薬品など"></textarea>
+    <textarea name="allergy_detail" class="detail-box" style="display:none;" placeholder="食べ物やお薬の名前を入力してください"></textarea>
 
     <label id="q-alcohol">飲酒されますか？（必須）</label>
     <div class="radio-group">
@@ -234,14 +234,14 @@ button:disabled {
         <label class="radio-label"><input type="radio" name="smoking_flag" value="none" required><span class="txt-none">なし</span></label>
         <label class="radio-label"><input type="radio" name="smoking_flag" value="yes"><span class="txt-yes">あり</span></label>
     </div>
-    <textarea name="smoking_detail" class="detail-box" style="display:none;" placeholder="1日の本数など"></textarea>
+    <textarea name="smoking_detail" class="detail-box" style="display:none;" placeholder="1日の本数を入力してください"></textarea>
 
     <label id="q-driving">運転されますか？（必須）</label>
     <div class="radio-group">
         <label class="radio-label"><input type="radio" name="driving_flag" value="none" required><span class="txt-none">なし</span></label>
         <label class="radio-label"><input type="radio" name="driving_flag" value="yes"><span class="txt-yes">あり</span></label>
     </div>
-    <textarea name="driving_detail" class="detail-box" style="display:none;" placeholder="車、バイク、重機など"></textarea>
+    <textarea name="driving_detail" class="detail-box" style="display:none;" placeholder="運転する頻度を入力してください"></textarea>
 
     <div class="section-title" id="label-women-only">女性の方にお聞きします</div>
     
@@ -250,14 +250,14 @@ button:disabled {
         <label class="radio-label"><input type="radio" name="pregnant_flag" value="none"><span class="txt-none">なし</span></label>
         <label class="radio-label"><input type="radio" name="pregnant_flag" value="yes"><span class="txt-yes">あり</span></label>
     </div>
-    <textarea name="pregnant_detail" class="detail-box" style="display:none;" placeholder="妊娠月数など"></textarea>
+    <textarea name="pregnant_detail" class="detail-box" style="display:none;" placeholder="妊娠週数を入力してください"></textarea>
 
     <label id="q-breastfeeding">授乳中ですか？</label>
     <div class="radio-group">
         <label class="radio-label"><input type="radio" name="breastfeeding_flag" value="none"><span class="txt-none">なし</span></label>
         <label class="radio-label"><input type="radio" name="breastfeeding_flag" value="yes"><span class="txt-yes">あり</span></label>
     </div>
-    <textarea name="breastfeeding_detail" class="detail-box" style="display:none;" placeholder="詳細など"></textarea>
+    <textarea name="breastfeeding_detail" class="detail-box" style="display:none;" placeholder="乳児の月齢を入力してください"></textarea>
 
 
     <input type="hidden" name="line_id_token">
