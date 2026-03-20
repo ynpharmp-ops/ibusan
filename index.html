@@ -18,12 +18,11 @@ body {
     background-color: #f8f9fa;
 }
 
-/* --- フォームとローディングの表示制御 --- */
 #form {
     display: none; 
     width: 100%;
     max-width: 500px;
-    margin: 0 auto 0 0;
+    margin: 0 auto;
 }
 #loading {
     text-align: center;
@@ -34,12 +33,20 @@ body {
 
 h3 {
     text-align: left;
+    margin-top: 30px;
     margin-bottom: 20px;
     border-left: 4px solid #00b900;
     padding-left: 10px;
 }
 
-/* 全体のラベル設定（ブロック表示） */
+.section-title {
+    background-color: #e9ecef;
+    padding: 8px 10px;
+    font-weight: bold;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
 label {
     display: block;
     font-size: 14px;
@@ -48,8 +55,7 @@ label {
     margin-bottom: 5px;
 }
 
-/* 全体の入力フォーム設定 */
-input, textarea, button {
+input[type="text"], input[type="tel"], textarea {
     width: 100%;
     font-size: 16px;
     padding: 10px;
@@ -59,10 +65,15 @@ input, textarea, button {
     appearance: none;
 }
 
-/* --- ラジオボタン専用のスタイル --- */
+textarea {
+    margin-top: 8px;
+    background-color: #fff;
+}
+
 .radio-group {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 15px;
     margin-top: 8px;
     margin-bottom: 10px;
 }
@@ -91,41 +102,27 @@ small {
 }
 
 button {
-    margin-top: 24px;
+    margin-top: 30px;
     padding: 14px;
     background-color: #00b900;
     color: white;
     border: none;
     font-weight: bold;
     cursor: pointer;
+    width: 100%;
 }
 button:disabled {
     background-color: #ccc !important;
-    cursor: not-allowed;
 }
 
-/* --- 【追加】言語切り替えスイッチのスタイル --- */
 .lang-switch {
     display: flex;
-    justify-content: flex-end; /* 右寄せ */
+    justify-content: flex-end;
     gap: 15px;
     margin-bottom: 10px;
 }
-.lang-switch label {
-    display: flex;
-    align-items: center;
-    font-weight: normal;
-    font-size: 12px; /* 少し小さめ */
-    margin: 0;
-    cursor: pointer;
-}
-.lang-switch input {
-    width: auto;
-    margin-right: 5px;
-    appearance: auto;
-}
 
-/* --- カスタムアラート（モーダル） --- */
+/* モーダル */
 #custom-alert-overlay {
     display: none;
     position: fixed;
@@ -142,23 +139,6 @@ button:disabled {
     border-radius: 12px;
     overflow: hidden;
     text-align: center;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-}
-.alert-header {
-    background: #f1f1f1;
-    padding: 12px;
-    font-size: 14px;
-    font-weight: bold;
-    color: #333;
-    border-bottom: 1px solid #ddd;
-}
-.alert-body {
-    padding: 24px 16px;
-    font-size: 16px;
-    color: #000;
-}
-.alert-footer {
-    border-top: 1px solid #eee;
 }
 #alert-ok-btn {
     width: 100%;
@@ -169,6 +149,7 @@ button:disabled {
     font-weight: bold;
     padding: 12px;
     cursor: pointer;
+    border-top: 1px solid #eee;
 }
 </style>
 </head>
@@ -179,12 +160,8 @@ button:disabled {
 
 <form id="form">
     <div class="lang-switch">
-        <label>
-            <input type="radio" name="lang" value="ja" checked> 日本語
-        </label>
-        <label>
-            <input type="radio" name="lang" value="en"> English
-        </label>
+        <label><input type="radio" name="lang" value="ja" checked> 日本語</label>
+        <label><input type="radio" name="lang" value="en"> English</label>
     </div>
 
     <h3 id="label-title">新患アンケート</h3>
@@ -213,51 +190,92 @@ button:disabled {
     <label id="label-tel">電話番号（必須）</label>
     <input type="tel" name="tel" required placeholder="090-1234-5678" id="input-tel">
 
-    <label id="label-msg-q">
-        薬局に事前に伝えておきたいことはありますか？（必須）
-        <br>
-        <small>（副作用・アレルギー歴、妊娠・授乳の有無 など）</small>
-    </label>
+    <hr style="margin-top:30px; border:0; border-top:1px solid #ccc;">
+    <h3 id="label-sub-title">薬局に事前に伝えたいこと</h3>
 
+    <label id="q-condition">持病や何らかのご病気にかかられたことはありますか？（必須）</label>
     <div class="radio-group">
-        <label class="radio-label">
-            <input type="radio" name="message_flag" value="none" required>
-            <span id="label-none">なし</span>
-        </label>
-        
-        <label class="radio-label">
-            <input type="radio" name="message_flag" value="yes">
-            <span id="label-yes">あり</span>
-        </label>
+        <label class="radio-label"><input type="radio" name="condition_flag" value="none" required><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="condition_flag" value="yes"><span class="txt-yes">あり</span></label>
     </div>
+    <textarea name="condition_detail" class="detail-box" style="display:none;" placeholder="具体的な病名を記入してください"></textarea>
 
-    <textarea
-        name="message"
-        id="message-textarea"
-        rows="3"
-        placeholder="例：ペニシリンで発疹が出たことがあります"
-        style="display:none; margin-top:8px;"
-    ></textarea>
+    <label id="q-meds">現在服用しているお薬はありますか？（必須）</label>
+    <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="meds_flag" value="none" required><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="meds_flag" value="yes"><span class="txt-yes">あり</span></label>
+        <label class="radio-label"><input type="radio" name="meds_flag" value="notebook"><span id="txt-notebook">お薬手帳に記載</span></label>
+    </div>
+    <textarea name="meds_detail" class="detail-box" style="display:none;" placeholder="お薬名を記入してください"></textarea>
+
+    <label id="q-side-effect">副作用歴はありますか？（必須）</label>
+    <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="side_effect_flag" value="none" required><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="side_effect_flag" value="yes"><span class="txt-yes">あり</span></label>
+    </div>
+    <textarea name="side_effect_detail" class="detail-box" style="display:none;" placeholder="具体的な症状と薬名を記入してください"></textarea>
+
+    <label id="q-allergy">アレルギーはありますか？（必須）</label>
+    <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="allergy_flag" value="none" required><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="allergy_flag" value="yes"><span class="txt-yes">あり</span></label>
+    </div>
+    <textarea name="allergy_detail" class="detail-box" style="display:none;" placeholder="食べ物、薬品など"></textarea>
+
+    <label id="q-alcohol">飲酒されますか？（必須）</label>
+    <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="alcohol_flag" value="none" required><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="alcohol_flag" value="yes"><span class="txt-yes">あり</span></label>
+    </div>
+    <textarea name="alcohol_detail" class="detail-box" style="display:none;" placeholder="頻度や量を記入してください"></textarea>
+
+    <label id="q-smoking">喫煙されますか？（必須）</label>
+    <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="smoking_flag" value="none" required><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="smoking_flag" value="yes"><span class="txt-yes">あり</span></label>
+    </div>
+    <textarea name="smoking_detail" class="detail-box" style="display:none;" placeholder="1日の本数など"></textarea>
+
+    <label id="q-driving">運転されますか？（必須）</label>
+    <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="driving_flag" value="none" required><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="driving_flag" value="yes"><span class="txt-yes">あり</span></label>
+    </div>
+    <textarea name="driving_detail" class="detail-box" style="display:none;" placeholder="車、バイク、重機など"></textarea>
+
+    <div class="section-title" id="label-women-only">女性の方にお聞きします</div>
+    
+    <label id="q-pregnant">妊娠中ですか？</label>
+    <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="pregnant_flag" value="none"><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="pregnant_flag" value="yes"><span class="txt-yes">あり</span></label>
+    </div>
+    <textarea name="pregnant_detail" class="detail-box" style="display:none;" placeholder="妊娠月数など"></textarea>
+
+    <label id="q-breastfeeding">授乳中ですか？</label>
+    <div class="radio-group">
+        <label class="radio-label"><input type="radio" name="breastfeeding_flag" value="none"><span class="txt-none">なし</span></label>
+        <label class="radio-label"><input type="radio" name="breastfeeding_flag" value="yes"><span class="txt-yes">あり</span></label>
+    </div>
+    <textarea name="breastfeeding_detail" class="detail-box" style="display:none;" placeholder="詳細など"></textarea>
+
+
     <input type="hidden" name="line_id_token">
-
     <button type="submit" id="submit-btn">回答する</button>
 </form>
 
 <div id="custom-alert-overlay">
     <div id="custom-alert-box">
-        <div class="alert-header">薬局</div>
-        <div class="alert-body" id="alert-msg-body">回答ありがとうございました</div>
-        <div class="alert-footer">
-            <button type="button" id="alert-ok-btn">OK</button>
-        </div>
+        <div class="alert-body" style="padding:24px;" id="alert-msg-body">回答ありがとうございました</div>
+        <button type="button" id="alert-ok-btn">OK</button>
     </div>
 </div>
 
 <script>
-    // --- 【追加】翻訳データと切り替えロジック ---
     const translations = {
         ja: {
             title: "新患アンケート",
+            sub_title: "薬局に事前に伝えたいこと",
             zip: "郵便番号（必須）",
             pref: "都道府県（必須）",
             city: "市区町村（必須）",
@@ -266,43 +284,60 @@ button:disabled {
             bldg: "建物名・部屋番号",
             name: "お名前（必須）",
             tel: "電話番号（必須）",
-            msg_q: "薬局に事前に伝えておきたいことはありますか？（必須）<br><small>（副作用・アレルギー歴、妊娠・授乳の有無 など）</small>",
             none: "なし",
             yes: "あり",
+            notebook: "お薬手帳に記載",
+            women_only: "女性の方にお聞きします",
+            q_condition: "持病や何らかのご病気にかかられたことはありますか？（必須）",
+            q_meds: "現在服用しているお薬はありますか？（必須）",
+            q_side_effect: "副作用歴はありますか？（必須）",
+            q_allergy: "アレルギーはありますか？（必須）",
+            q_alcohol: "飲酒されますか？（必須）",
+            q_smoking: "喫煙されますか？（必須）",
+            q_driving: "運転されますか？（必須）",
+            q_pregnant: "妊娠中ですか？",
+            q_breastfeeding: "授乳中ですか？",
             ph_tel: "090-1234-5678",
-            ph_msg: "例：ペニシリンで発疹が出たことがあります",
             submit: "回答する",
             submit_sending: "送信中...",
             alert_body: "回答ありがとうございました",
-            alert_error: "通信エラーが発生しました。もう一度お試しください。"
+            alert_error: "通信エラーが発生しました。"
         },
         en: {
             title: "New Patient Questionnaire",
+            sub_title: "Information for the Pharmacy",
             zip: "Zip Code (Required)",
             pref: "Prefecture (Required)",
             city: "City (Required)",
             town: "Town (Required)",
             addr: "Street Address (Required)",
-            bldg: "Building Name / Room No.",
+            bldg: "Building / Room No.",
             name: "Name (Required)",
             tel: "Phone Number (Required)",
-            msg_q: "Do you have any information to share with the pharmacy in advance? (Required)<br><small>(Side effects, allergy history, pregnancy/lactation, etc.)</small>",
             none: "None",
             yes: "Yes",
+            notebook: "In medication notebook",
+            women_only: "For female patients",
+            q_condition: "Do you have any chronic diseases or past illnesses? (Required)",
+            q_meds: "Are you currently taking any medications? (Required)",
+            q_side_effect: "Have you ever experienced side effects? (Required)",
+            q_allergy: "Do you have any allergies? (Required)",
+            q_alcohol: "Do you drink alcohol? (Required)",
+            q_smoking: "Do you smoke? (Required)",
+            q_driving: "Do you drive or operate machinery? (Required)",
+            q_pregnant: "Are you pregnant?",
+            q_breastfeeding: "Are you breastfeeding?",
             ph_tel: "090-1234-5678",
-            ph_msg: "Ex: I got a rash from penicillin.",
             submit: "Submit",
             submit_sending: "Sending...",
             alert_body: "Thank you for your response.",
-            alert_error: "A communication error occurred. Please try again."
+            alert_error: "A communication error occurred."
         }
     };
 
-    let currentLang = 'ja'; // 現在の言語状態保持
+    let currentLang = 'ja';
 
-    // 言語切り替えイベントリスナー
-    const langRadios = document.querySelectorAll('input[name="lang"]');
-    langRadios.forEach(radio => {
+    document.querySelectorAll('input[name="lang"]').forEach(radio => {
         radio.addEventListener('change', (e) => {
             currentLang = e.target.value;
             changeLanguage(currentLang);
@@ -311,9 +346,8 @@ button:disabled {
 
     function changeLanguage(lang) {
         const t = translations[lang];
-
-        // テキストラベルの更新
         document.getElementById('label-title').textContent = t.title;
+        document.getElementById('label-sub-title').textContent = t.sub_title;
         document.getElementById('label-zip').textContent = t.zip;
         document.getElementById('label-pref').textContent = t.pref;
         document.getElementById('label-city').textContent = t.city;
@@ -322,110 +356,84 @@ button:disabled {
         document.getElementById('label-bldg').textContent = t.bldg;
         document.getElementById('label-name').textContent = t.name;
         document.getElementById('label-tel').textContent = t.tel;
-        
-        // innerHTMLを使う（<br>や<small>が含まれるため）
-        document.getElementById('label-msg-q').innerHTML = t.msg_q;
-        
-        document.getElementById('label-none').textContent = t.none;
-        document.getElementById('label-yes').textContent = t.yes;
-        document.getElementById('alert-msg-body').textContent = t.alert_body;
-        
-        // ボタン
-        const submitBtn = document.getElementById("submit-btn");
-        if (!submitBtn.disabled) {
-            submitBtn.textContent = t.submit;
-        }
+        document.getElementById('label-women-only').textContent = t.women_only;
 
-        // プレースホルダーの更新
+        document.getElementById('q-condition').textContent = t.q_condition;
+        document.getElementById('q-meds').textContent = t.q_meds;
+        document.getElementById('q-side-effect').textContent = t.q_side_effect;
+        document.getElementById('q-allergy').textContent = t.q_allergy;
+        document.getElementById('q-alcohol').textContent = t.q_alcohol;
+        document.getElementById('q-smoking').textContent = t.q_smoking;
+        document.getElementById('q-driving').textContent = t.q_driving;
+        document.getElementById('q-pregnant').textContent = t.q_pregnant;
+        document.getElementById('q-breastfeeding').textContent = t.q_breastfeeding;
+
+        document.querySelectorAll('.txt-none').forEach(el => el.textContent = t.none);
+        document.querySelectorAll('.txt-yes').forEach(el => el.textContent = t.yes);
+        document.getElementById('txt-notebook').textContent = t.notebook;
+        
+        document.getElementById('submit-btn').textContent = t.submit;
         document.getElementById('input-tel').placeholder = t.ph_tel;
-        document.getElementById('message-textarea').placeholder = t.ph_msg;
+        document.getElementById('alert-msg-body').textContent = t.alert_body;
     }
-</script>
 
-<script>
-    // ラジオボタンの切り替え処理（あり/なし）
-    const radios = document.querySelectorAll('input[name="message_flag"]');
-    const messageTextarea = document.getElementById("message-textarea");
-
-    radios.forEach(radio => {
-        radio.addEventListener("change", () => {
-            if (radio.value === "yes" && radio.checked) {
-                // ありの場合は表示して必須にする
-                messageTextarea.style.display = "block";
-                messageTextarea.required = true;
-            } else if (radio.value === "none" && radio.checked) {
-                // なしの場合は隠して必須解除＆中身クリア
-                messageTextarea.style.display = "none";
-                messageTextarea.required = false;
-                messageTextarea.value = "";
+    // 動的表示制御の共通ロジック
+    document.querySelectorAll('.radio-group input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', (e) => {
+            const container = e.target.closest('.radio-group');
+            const textarea = container.nextElementSibling;
+            if (textarea && textarea.classList.contains('detail-box')) {
+                if (e.target.value === 'yes') {
+                    textarea.style.display = 'block';
+                    textarea.required = true;
+                } else {
+                    textarea.style.display = 'none';
+                    textarea.required = false;
+                    textarea.value = '';
+                }
             }
         });
     });
-</script>
 
-<script>
-    // UI要素の取得
+    // LIFF & Submit Logic
     const form = document.getElementById("form");
     const loadingDiv = document.getElementById("loading");
     const submitBtn = document.getElementById("submit-btn");
     const alertOverlay = document.getElementById("custom-alert-overlay");
-    const alertOkBtn = document.getElementById("alert-ok-btn");
 
     async function initLiff() {
         try {
-            // LIFF IDは元のまま
             await liff.init({ liffId: "2009462016-2pU7GIos" });
-
-            if (!liff.isLoggedIn()) {
-                liff.login();
-                return;
-            }
-
-            // id_token のみ取得
-            const idToken = liff.getIDToken();
-            document.querySelector('[name="line_id_token"]').value = idToken;
-
+            if (!liff.isLoggedIn()) { liff.login(); return; }
+            document.querySelector('[name="line_id_token"]').value = liff.getIDToken();
             loadingDiv.style.display = "none";
             form.style.display = "block";
-
         } catch (err) {
-            console.error(err);
-            loadingDiv.innerText = "エラーが発生しました。アプリを開き直してください。";
+            loadingDiv.innerText = "エラーが発生しました。";
         }
     }
-
     initLiff();
 
     form.addEventListener("submit", e => {
         e.preventDefault();
-
         submitBtn.disabled = true;
-        // 現在の言語に合わせて「送信中」のテキストを表示
         submitBtn.innerText = translations[currentLang].submit_sending;
 
-        fetch(
-            "https://script.google.com/macros/s/AKfycbzJs0-HdKR5iAW2xj-cBL9nHzL5AcgFkyfbtYFOVexJfb3YEC06xKE9QhajvISICwhoWg/exec",
-            {
-                method: "POST",
-                body: new FormData(e.target)
-            }
-        )
-        .then(res => res.text())
-        .then(text => {
-            console.log("GAS response:", text);
-            // 完了時のメッセージも現在の言語に合わせる（すでにHTML側は書き換わっているが、念のため再設定）
-            document.getElementById('alert-msg-body').textContent = translations[currentLang].alert_body;
+        fetch("https://script.google.com/macros/s/AKfycbzJs0-HdKR5iAW2xj-cBL9nHzL5AcgFkyfbtYFOVexJfb3YEC06xKE9QhajvISICwhoWg/exec", {
+            method: "POST",
+            body: new FormData(e.target)
+        })
+        .then(() => {
             alertOverlay.style.display = "flex";
         })
         .catch(err => {
-            console.error(err);
-            alert(translations[currentLang].alert_error); // エラーメッセージも翻訳
+            alert(translations[currentLang].alert_error);
             submitBtn.disabled = false;
             submitBtn.innerText = translations[currentLang].submit;
         });
     });
 
-    alertOkBtn.addEventListener("click", () => {
+    document.getElementById("alert-ok-btn").addEventListener("click", () => {
         liff.closeWindow();
     });
 </script>
